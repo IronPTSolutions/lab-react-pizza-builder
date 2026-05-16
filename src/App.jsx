@@ -1,44 +1,61 @@
-import { useState } from 'react'
-import Header from './components/Header'
-import Controls from './components/Controls'
-import Price from './components/Price'
-import Pizza from './components/Pizza'
-import Footer from './components/Footer'
+import { useState } from "react";
+import Header from "./components/Header";
+import Controls from "./components/Controls";
+import Price from "./components/Price";
+import Pizza from "./components/Pizza";
+import Footer from "./components/Footer";
 
 function App() {
-  // TODO (Iteration 1): define the pizza state with useState.
-  //   Each ingredient should start as `true` (all toppings visible by default).
-  //
-  //   const [pizza, setPizza] = useState({
-  //     pepperoni: true,
-  //     mushrooms: true,
-  //     greenPeppers: true,
-  //     whiteSauce: true,
-  //     glutenFreeCrust: true,
-  //   })
-
-  // TODO (Iteration 1): implement a handleToggle(ingredient) function that flips
-  // the value of the given ingredient in the state and call setPizza with the
-  // new object. Pass it down to <Controls /> as the `onToggle` prop.
-
-  const pizza = {
-    pepperoni: true,
-    mushrooms: true,
-    greenPeppers: true,
-    whiteSauce: true,
-    glutenFreeCrust: true,
-  }
+  const [pepperoni, setPeperoni] = useState(true);
+  const [mushrooms, setMushrooms] = useState(true);
+  const [greenPeppers, setGreenPeppers] = useState(true);
+  const [whiteSauce, setWhiteSauce] = useState(true);
+  const [glutenFreeCrust, setGlutenFreeCrust] = useState(true);
 
   return (
     <>
       <Header />
-      <Controls pizza={pizza} onToggle={() => {}} />
-      <Price pizza={pizza} />
-      <Pizza pizza={pizza} />
+
+      <Controls
+        pepperoni={pepperoni}
+        mushrooms={mushrooms}
+        greenPeppers={greenPeppers}
+        whiteSauce={whiteSauce}
+        glutenFreeCrust={glutenFreeCrust}
+        onTogglePepperoni={() => {
+          setPeperoni(!pepperoni);
+        }}
+        onToggleMushrooms={() => {
+          setMushrooms(!mushrooms);
+        }}
+        onToggleGreenPeppers={() => {
+          setGreenPeppers(!greenPeppers);
+        }}
+        onToggleWhiteSauce={() => {
+          setWhiteSauce(!whiteSauce);
+        }}
+        onToggleGlutenFree={() => {
+          setGlutenFreeCrust(!glutenFreeCrust);
+        }}
+      />
+      <Price
+        pepperoni={pepperoni}
+        mushrooms={mushrooms}
+        greenPeppers={greenPeppers}
+        whiteSauce={whiteSauce}
+        glutenFreeCrust={glutenFreeCrust}
+      />
+      <Pizza
+        pepperoni={pepperoni}
+        mushrooms={mushrooms}
+        greenPeppers={greenPeppers}
+        whiteSauce={whiteSauce}
+        glutenFreeCrust={glutenFreeCrust}
+      />
       <p id="crumbs">&there4;</p>
       <Footer />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
