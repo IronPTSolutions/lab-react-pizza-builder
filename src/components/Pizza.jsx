@@ -10,15 +10,16 @@ function Pizza({
   whiteSauce,
   glutenFreeCrust,
 }) {
-  // TODO (Iteracion 2): renderiza cada sub-componente de topping SOLO cuando
-  // su prop sea true. Usa el patron {prop && <Componente />} para envolver
-  // <GreenPeppers />, <Mushrooms /> y <Pepperoni />.
   return (
     <div id="pizza">
-      <GreenPeppers />
-      <Mushrooms />
-      <Pepperoni />
-      <Crust whiteSauce={whiteSauce} isGlutenFree={glutenFreeCrust} />
+      {greenPeppers && <GreenPeppers />}
+      {mushrooms && <Mushrooms />}
+      {pepperoni && <Pepperoni />}
+
+      <Crust
+        whiteSauce={whiteSauce}
+        isGlutenFree={glutenFreeCrust}
+      />
     </div>
   );
 }
